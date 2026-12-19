@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Professor Zamorra – Archiv</title>
+<meta name="claude:search" content="Sammler-App für die Heftromanserie Professor Zamorra. Man hakt die Heftnummern in aufklappbaren Hunderterblöcken ab und pflegt für besessene Hefte Titel und Zusammenfassung in einem eigenen Archiv. Dunkles, mystisches Design in Violettschwarz, Blutrot und Silber. Ähnlich einer Sammlungs- oder Checklisten-App.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English&display=swap">
+<style>
+:root{--bg:#150e1c;--panel:#201529;--line:#3a2a47;--ink:#e6dcc6;--dim:#9a90a6;--blood:#9c1f32;--blood2:#c42b45;--silver:#c4c2cf;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "IM Fell English",Georgia,serif;
+background-image:radial-gradient(ellipse at 50% -10%,#3a1630 0,transparent 60%)}
+h1,h2,summary,.tabs button,.btn{font-family:Cinzel,Georgia,serif}
+header{padding:22px 16px 8px;text-align:center}
+h1{margin:0;font-size:1.55rem;letter-spacing:.06em;font-weight:700;color:var(--silver)}
+.sub{color:var(--dim);font-size:.95rem;margin-top:4px}
+.bar{height:6px;background:var(--panel);border:1px solid var(--line);border-radius:3px;margin:14px auto 0;max-width:420px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),var(--blood2));width:0}
+.tabs{display:flex;gap:6px;padding:12px 12px 0;max-width:720px;margin:0 auto}
+.tabs button{flex:1;padding:10px 4px;background:var(--panel);color:var(--dim);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:.85rem;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--ink);background:#2b1a33;border-color:var(--blood)}
+main{max-width:720px;margin:0 auto;padding:0 12px 40px}
+section{background:#2b1a33;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:12px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;font-size:.95rem;color:var(--silver)}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--dim);font-family:"IM Fell English",serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;padding:4px 0 14px}
+.n{padding:9px 0;background:var(--bg);color:var(--dim);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.95rem}
+.n.on{background:var(--blood);border-color:var(--blood2);color:#fff;box-shadow:0 0 10px #c42b4566}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.row{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left}
+.row b{font-family:Cinzel,serif;color:var(--blood2);min-width:3.4em}
+.row div{min-width:0}.row .t{color:var(--ink)}.row .s{color:var(--dim);font-size:.92rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.open{color:var(--dim);font-style:italic}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0 10px}
+.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.8rem}
+.btn.p{background:var(--blood);border-color:var(--blood2)}
+label{color:var(--dim);font-size:.92rem}
+input,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
+input.num{width:90px}
+textarea{min-height:120px}
+.empty{color:var(--dim);padding:20px 4px;text-align:center}
+.ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.ov.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--blood);border-radius:14px 14px 0 0;width:100%;max-width:720px;max-height:92%;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--silver)}
+.card p{margin:12px 0 4px}
+.acts{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.msg{color:var(--silver);font-size:.9rem;min-height:1.4em}
+a.btn{display:inline-block;text-decoration:none}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:6px 0 12px}
+.bk{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bk b{font-family:Cinzel,serif;font-size:.85rem;font-weight:500;color:var(--silver)}
+.bk span{font-size:.8rem;color:var(--dim)}
+.bk.on{background:var(--blood);border-color:var(--blood2)}
+.bk.on b,.bk.on span{color:#fff}
+.li{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;color:inherit;text-align:left;font-size:1.08rem}
+.li b{font-family:Cinzel,serif;color:var(--blood2);min-width:3.4em;font-weight:500}
+.lt{flex:1;min-width:0}
+.lt.no{color:var(--dim);font-style:italic}
+.ck{width:26px;height:26px;border:1.5px solid var(--dim);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;flex:none}
+.ck.on{background:var(--blood);border-color:var(--blood2)}
+#lst{margin-top:4px}
+.vn{color:var(--blood2);font-family:Cinzel,serif;font-size:.9rem}
+.vl{margin:16px 0 4px;color:var(--dim);font-family:Cinzel,serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.vt{white-space:pre-wrap;color:var(--ink);line-height:1.6}
+section h2{font-size:1.05rem;margin:20px 0 8px;color:var(--silver)}
+section h2:first-child{margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+<h1>Professor Zamorra</h1>
+<div class="sub" id="sub"></div>
+<div class="bar"><i id="bar"></i></div>
+</header>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">Nummern</button>
+<button role="tab" id="t2" aria-selected="false">Archiv</button>
+<button role="tab" id="t3" aria-selected="false">Sicherung</button>
+<button role="tab" id="t4" aria-selected="false">Neu</button>
+</div>
+<main>
+<section id="p1"></section>
+<section id="p2" hidden></section>
+<section id="p3" hidden></section>
+<section id="p4" hidden></section>
+</main>
+
+<div class="ov" id="ov"><div class="card">
+<h2 id="ovh"></h2>
+<label for="ti">Titel</label><input id="ti" autocomplete="off">
+<p><a id="ks" class="btn" target="_blank" rel="noopener" href="#">Klappentext im Internet suchen</a></p>
+<p><label for="zu">Klappentext</label></p><textarea id="zu"></textarea>
+<p><label for="no">Notizen</label></p><textarea id="no" style="min-height:80px"></textarea>
+<div class="acts"><button class="btn" id="cx">Abbrechen</button><button class="btn p" id="sv">Speichern</button></div>
+</div></div>
+
+<div class="ov" id="vw"><div class="card">
+<h2 id="vh"></h2><div class="vn" id="vn"></div>
+<p class="vl">Klappentext</p><div class="vt" id="vz"></div>
+<p class="vl">Notizen</p><div class="vt" id="vo"></div>
+<div class="acts"><button class="btn p" id="vx">Schließen</button></div>
+</div></div>
+<script>
+var KEY="zamorra-v1",D={max:1700,own:{},info:{},neu:[]},cur=0;
+function load(){try{var r=localStorage.getItem(KEY);if(r){var x=JSON.parse(r);if(x&&x.own)D=x}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function owned(){return Object.keys(D.own).map(Number).sort(function(a,b){return a-b})}
+function head(){var c=owned().length;$("sub").textContent=c+" von "+D.max+" Heften im Archiv";$("bar").style.width=(D.max?c/D.max*100:0)+"%"}
+
+function r1(){
+ var open={};document.querySelectorAll("#p1 details[open]").forEach(function(d){open[d.dataset.b]=1});
+ var h='<div class="tools"><label for="mx">Höchste Nummer</label><input class="num" id="mx" type="number" min="1" value="'+D.max+'"></div>';
+ for(var s=1;s<=D.max;s+=100){var e=Math.min(s+99,D.max),c=0,g="";
+  for(var n=s;n<=e;n++){var on=D.own[n];if(on)c++;g+='<button class="n'+(on?' on':'')+'" data-n="'+n+'" aria-pressed="'+(on?'true':'false')+'">'+n+'</button>'}
+  h+='<details data-b="'+s+'"'+(open[s]?' open':'')+'><summary>'+s+" bis "+e+'<span>'+c+" / "+(e-s+1)+'</span></summary><div class="grid">'+g+'</div></details>'}
+ $("p1").innerHTML=h;
+ $("mx").onchange=function(){var v=parseInt(this.value,10);if(v>0){D.max=v;save();r1();head()}};
+ document.querySelectorAll("#p1 .n").forEach(function(b){b.onclick=function(){var n=b.dataset.n;
+  var nn=+n;if(D.own[n]){delete D.own[n];D.neu=D.neu.filter(function(x){return x!==nn})}else{D.own[n]=1;if(D.neu.indexOf(nn)<0)D.neu.push(nn)}
+  var on=!!D.own[n];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+  var d=b.closest("details"),c=d.querySelectorAll(".n.on").length,t=d.querySelectorAll(".n").length;
+  d.querySelector("summary span").textContent=c+" / "+t;save();head()}});
+}
+var filt=false;
+function r2old(){
+ var l=owned(),h='<div class="tools"><button class="btn" id="fl">'+(filt?'Alle zeigen':'Nur ohne Titel')+'</button></div>',k=0;
+ l.forEach(function(n){var i=D.info[n]||{};if(filt&&i.t)return;k++;
+  h+='<button class="row" data-n="'+n+'"><b>'+n+'</b><div>'+(i.t?'<div class="t"></div>':'<div class="open">Titel offen</div>')+(i.z?'<div class="s"></div>':'')+'</div></button>'});
+ if(!k)h+='<div class="empty">'+(l.length?'Alle Hefte haben einen Titel.':'Hake unter „Nummern“ deine Hefte an, dann erscheinen sie hier.')+'</div>';
+ $("p2").innerHTML=h;
+ document.querySelectorAll("#p2 .row").forEach(function(b){var i=D.info[b.dataset.n]||{};
+  var t=b.querySelector(".t"),s=b.querySelector(".s");if(t)t.textContent=i.t;if(s)s.textContent=i.z;
+  b.onclick=function(){edit(+b.dataset.n)}});
+ $("fl").onclick=function(){filt=!filt;r2()};
+}
+var blk=0;
+function r2(){
+ var h='<div class="blocks">';
+ for(var s=1;s<=D.max;s+=100){var e=Math.min(s+99,D.max),c=0;for(var n=s;n<=e;n++)if(D.own[n])c++;
+  h+='<button class="bk'+(blk===s?' on':'')+'" data-s="'+s+'" aria-pressed="'+(blk===s)+'"><b>'+s+'–'+e+'</b><span>'+c+' / '+(e-s+1)+'</span></button>'}
+ h+='</div><div id="lst"></div>';
+ $('p2').innerHTML=h;
+ document.querySelectorAll('#p2 .bk').forEach(function(b){b.onclick=function(){var s=+b.dataset.s;blk=(blk===s)?0:s;r2()}});
+ if(blk)list(blk);
+}
+function list(s){var e=Math.min(s+99,D.max),h='';
+ for(var n=s;n<=e;n++){var on=!!D.own[n];
+  h+='<button class="li" data-n="'+n+'"><b>'+n+'</b><span class="lt"></span><i class="ck'+(on?' on':'')+'" role="img" aria-label="'+(on?'vorhanden':'fehlt')+'">'+(on?'✓':'')+'</i></button>'}
+ $('lst').innerHTML=h;
+ document.querySelectorAll('#lst .li').forEach(function(b){var n=+b.dataset.n,i=D.info[n]||{},t=b.querySelector('.lt');
+  t.textContent=i.t||(D.own[n]?'Titel offen':'');if(!i.t)t.classList.add('no');b.onclick=function(){show(n)}})}
+function show(n){var i=D.info[n]||{},on=!!D.own[n];
+ $('vh').textContent=i.t||'Titel offen';
+ $('vn').textContent='Heft Nr. '+n+(on?'':' · nicht in der Sammlung');
+ $('vz').textContent=i.z||'Noch kein Klappentext eingetragen.';
+ $('vo').textContent=i.n||'Keine Notizen.';
+ $('vw').classList.add('on')}
+$('vx').onclick=function(){$('vw').classList.remove('on')};
+$('vw').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+function ks(){var q="Professor Zamorra "+cur+" "+$("ti").value.trim()+" Klappentext";$("ks").href="https://www.google.com/search?q="+encodeURIComponent(q)}
+function edit(n){cur=n;var i=D.info[n]||{};$("ovh").textContent="Heft Nr. "+n;$("ti").value=i.t||"";$("zu").value=i.z||"";$("no").value=i.n||"";$("ov").classList.add("on");ks();$("ti").oninput=ks;$("ti").focus()}
+$("cx").onclick=function(){$("ov").classList.remove("on")};
+$("sv").onclick=function(){D.info[cur]={t:$("ti").value.trim(),z:$("zu").value.trim(),n:$("no").value.trim()};save();$("ov").classList.remove("on");r2()};
+
+function r3(){
+ $("p3").innerHTML='<h2>Sicherung als Datei</h2><div class="tools"><button class="btn p" id="a">Datei speichern</button><label class="btn" for="fi" style="cursor:pointer">Datei laden</label><input type="file" id="fi" accept=".json,application/json" hidden></div><p class="msg" id="mf"></p><h2>Nummern ohne Titel</h2><div class="tools"><button class="btn" id="b">Anzeigen</button></div>'+
+ '<p class="msg" id="m">Kopiere den Text und schick ihn mir, ich suche dir die Titel.</p>'+
+ '<textarea id="tx" aria-label="Sicherung"></textarea><div class="tools"><button class="btn" id="c">Kopieren</button><button class="btn" id="d">Aus Text laden</button></div>';
+ $("a").onclick=async function(){var tx=JSON.stringify(D),fn="zamorra-sicherung-"+new Date().toISOString().slice(0,10)+".json",mf=$("mf"),dl=null;
+ try{dl=await claude.use("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:fn,data:tx});mf.textContent="Sicherung gespeichert."}catch(e){mf.textContent=e&&e.code==="declined"?"Abgebrochen.":(e&&e.code==="host_unavailable"?"Dieses Gerät kann hier keine Dateien speichern.":"Speichern nicht möglich.")}return}
+ try{var u=URL.createObjectURL(new Blob([tx],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);mf.textContent="Sicherung wird gespeichert."}catch(e){mf.textContent="Speichern ist hier nicht möglich."}};
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var x=JSON.parse(rd.result);if(!x||!x.own)throw 0;D=x;D.neu=D.neu||[];D.info=D.info||{};save();head();$("mf").textContent="Sicherung geladen: "+Object.keys(D.own).length+" Hefte."}catch(e){$("mf").textContent="Das ist keine gültige Sicherung."}};rd.readAsText(f);this.value=""};
+ $("b").onclick=function(){var l=owned().filter(function(n){return !(D.info[n]&&D.info[n].t)});$("tx").value=l.join(", ");$("m").textContent=l.length+" Hefte ohne Titel."};
+ $("c").onclick=function(){var t=$("tx");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("m").textContent=ok?"Kopiert.":"Text markiert, bitte selbst kopieren."};
+ $("d").onclick=function(){try{var x=JSON.parse($("tx").value);if(!x||!x.own)throw 0;D=x;D.neu=D.neu||[];D.info=D.info||{};save();$("m").textContent="Sicherung geladen.";head()}catch(e){$("m").textContent="Das ist keine gültige Sicherung."}};
+}
+
+var PROMPT0="Ich sammle die Heftromanserie „Professor Zamorra“ und pflege dazu eine kleine App. Deine Aufgabe: Ich schicke dir bis zu 10 Heftnummern. Recherchiere zu jeder Nummer per Websuche den Titel und fasse den Inhalt kurz zusammen.\n\nAntworte ausschließlich in diesem Format, genau eine Zeile pro Heft, ohne Einleitung, ohne Nachwort, ohne Aufzählungszeichen und ohne Formatierung:\nNummer | Titel | Beschreibung\n\nRegeln:\n- Die Beschreibung hat zwei bis vier Sätze, steht auf Deutsch in einer einzigen Zeile und enthält keinen senkrechten Strich.\n- Verrate nicht das Ende der Geschichte.\n- Erfinde nichts. Wenn du Titel oder Inhalt nicht sicher findest, schreibe als Titel „Titel unbekannt“ und als Beschreibung „Keine gesicherten Angaben gefunden.“\n- Ton: sachlich, mit einem Hauch Dämonisches und Mystisches, aber ohne Ausschmückung.\n\nSpäter schicke ich dir manchmal eine einzelne Nummer mit einer Korrektur. Antworte dann im selben Format mit genau einer Zeile.\n\nBeginne jetzt. Meine Nummern folgen in der nächsten Nachricht.";
+var PROMPT="Ich sammle die Heftromanserie „Professor Zamorra“ und pflege dazu eine kleine App. Deine Aufgabe: Ich schicke dir bis zu 10 Heftnummern. Suche zu jeder Nummer per Websuche den Titel.\n\nAntworte ausschließlich in diesem Format, genau eine Zeile pro Heft, ohne Einleitung, ohne Nachwort, ohne Aufzählungszeichen und ohne Formatierung:\nNummer | Titel\n\nRegeln:\n- Keine Beschreibung, keine Autoren, nichts weiter.\n- Erfinde nichts. Wenn du den Titel nicht sicher findest, schreibe „Titel unbekannt“.\n- Der Titel steht genau so da, wie er auf dem Heft steht.\n\nSpäter schicke ich dir manchmal eine einzelne Nummer zur Prüfung. Antworte dann im selben Format mit genau einer Zeile.\n\nBeginne jetzt. Meine Nummern folgen in der nächsten Nachricht.";
+function cpy(id,mid){var t=$(id);t.focus();t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$(mid).textContent=ok?"Kopiert.":"Text markiert, bitte selbst kopieren."}
+function fill(){var l=D.neu.slice().sort(function(a,b){return a-b});$("nw").value=l.join(", ");
+ $("m4").textContent=!l.length?"Keine neuen Hefte. Hake unter „Nummern“ neue Hefte an.":(l.length>10?l.length+" Nummern: schick sie am besten in zwei Runden.":l.length+" neue Hefte.")}
+function r4(){
+ $("p4").innerHTML='<h2>Neu hinzugefügt</h2><p class="msg" id="m4"></p><textarea id="nw" readonly aria-label="Neu hinzugefügt" style="min-height:70px"></textarea><div class="tools"><button class="btn p" id="cn">Kopieren</button><button class="btn" id="ln">Liste leeren</button></div>'+
+ '<h2>Antwort einfügen</h2><textarea id="an" aria-label="Antwort" placeholder="Nummer | Titel"></textarea><div class="tools"><button class="btn p" id="zz">Zuordnen</button></div><p class="msg" id="m5"></p>'+
+ '<h2>Korrigieren</h2><div class="tools"><label for="kn">Nummer</label><input class="num" id="kn" type="number" min="1"><button class="btn" id="kb">Öffnen</button></div><p class="msg" id="m6"></p>'+
+ '<h2>Prompt für einen neuen Chat</h2><textarea id="pr" readonly aria-label="Prompt" style="min-height:240px"></textarea><div class="tools"><button class="btn p" id="cp">Kopieren</button></div><p class="msg" id="m7"></p>';
+ $("pr").value=PROMPT;fill();
+ $("cn").onclick=function(){cpy("nw","m4")};
+ $("cp").onclick=function(){cpy("pr","m7")};
+ $("ln").onclick=function(){D.neu=[];save();fill()};
+ $("zz").onclick=function(){var ok=0,skip=[],bad=0;
+  $("an").value.split(/\r?\n/).forEach(function(z){z=z.trim();if(!z)return;var p=z.split("|");if(p.length<2){bad++;return}
+   var n=parseInt(p[0].replace(/\D/g,""),10);if(!n){bad++;return}
+   if(!D.own[n]){skip.push(n);return}
+   var old=D.info[n]||{};D.info[n]={t:p[1].trim(),z:p.length>2?p.slice(2).join("|").trim():(old.z||""),n:old.n||""};D.neu=D.neu.filter(function(x){return x!==n});ok++});
+  save();fill();var m=ok+" Hefte zugeordnet.";if(skip.length)m+=" Nicht im Archiv: "+skip.join(", ")+".";if(bad)m+=" "+bad+" Zeilen ohne Format.";
+  $("m5").textContent=m;if(ok&&!skip.length&&!bad)$("an").value=""};
+ $("kb").onclick=function(){var n=parseInt($("kn").value,10);if(!n||!D.own[n]){$("m6").textContent="Diese Nummer ist nicht im Archiv. Hake sie zuerst an.";return}$("m6").textContent="";edit(n)};
+}
+function tab(n){[1,2,3,4].forEach(function(i){$("p"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)});
+ if(n===1)r1();if(n===2)r2();if(n===3)r3();if(n===4)r4()}
+[1,2,3,4].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+load();D.neu=D.neu||[];D.info=D.info||{};head();tab(1);
+</script>
+</body>
+</html>
