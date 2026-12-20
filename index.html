@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Professor Zamorra – Archiv</title>
+<meta name="claude:search" content="Sammler-App für die Heftromanserie Professor Zamorra. Man hakt die Heftnummern in aufklappbaren Hunderterblöcken ab und pflegt für besessene Hefte Titel und Zusammenfassung in einem eigenen Archiv. Dunkles, mystisches Design in Violettschwarz, Blutrot und Silber. Ähnlich einer Sammlungs- oder Checklisten-App.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English&display=swap">
+<style>
+:root{--bg:#150e1c;--panel:#201529;--line:#3a2a47;--ink:#e6dcc6;--dim:#9a90a6;--blood:#9c1f32;--blood2:#c42b45;--silver:#c4c2cf;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "IM Fell English",Georgia,serif;
+background-image:radial-gradient(ellipse at 50% -10%,#3a1630 0,transparent 60%)}
+h1,h2,summary,.tabs button,.btn{font-family:Cinzel,Georgia,serif}
+header{padding:22px 16px 8px;text-align:center}
+h1{margin:0;font-size:1.55rem;letter-spacing:.06em;font-weight:700;color:var(--silver)}
+.sub{color:var(--dim);font-size:.95rem;margin-top:4px}
+.bar{height:6px;background:var(--panel);border:1px solid var(--line);border-radius:3px;margin:14px auto 0;max-width:420px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blood),var(--blood2));width:0}
+.tabs{display:flex;gap:6px;padding:12px 12px 0;max-width:720px;margin:0 auto}
+.tabs button{flex:1;padding:10px 4px;background:var(--panel);color:var(--dim);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:.85rem;font-weight:500}
+.tabs button[aria-selected=true]{color:var(--ink);background:#2b1a33;border-color:var(--blood)}
+main{max-width:720px;margin:0 auto;padding:0 12px 40px}
+section{background:#2b1a33;border:1px solid var(--line);border-radius:0 0 10px 10px;padding:12px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 4px;list-style:none;display:flex;justify-content:space-between;font-size:.95rem;color:var(--silver)}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--dim);font-family:"IM Fell English",serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;padding:4px 0 14px}
+.n{padding:9px 0;background:var(--bg);color:var(--dim);border:1px solid var(--line);border-radius:6px;font:inherit;font-size:.95rem}
+.n.on{background:var(--blood);border-color:var(--blood2);color:#fff;box-shadow:0 0 10px #c42b4566}
+button{font:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+.row{display:flex;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;text-align:left}
+.row b{font-family:Cinzel,serif;color:var(--blood2);min-width:3.4em}
+.row div{min-width:0}.row .t{color:var(--ink)}.row .s{color:var(--dim);font-size:.92rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.open{color:var(--dim);font-style:italic}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 0 10px}
+.btn{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:.8rem}
+.btn.p{background:var(--blood);border-color:var(--blood2)}
+label{color:var(--dim);font-size:.92rem}
+input,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
+input.num{width:90px}
+textarea{min-height:120px}
+.empty{color:var(--dim);padding:20px 4px;text-align:center}
+.ov{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.ov.on{display:flex}
+.card{background:var(--panel);border:1px solid var(--blood);border-radius:14px 14px 0 0;width:100%;max-width:720px;max-height:92%;overflow:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.card h2{margin:0 0 10px;font-size:1.1rem;color:var(--silver)}
+.card p{margin:12px 0 4px}
+.acts{display:flex;gap:8px;margin-top:14px;justify-content:flex-end}
+.msg{color:var(--silver);font-size:.9rem;min-height:1.4em}
+a.btn{display:inline-block;text-decoration:none}
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:6px 0 12px}
+.bk{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bk b{font-family:Cinzel,serif;font-size:.85rem;font-weight:500;color:var(--silver)}
+.bk span{font-size:.8rem;color:var(--dim)}
+.bk.on{background:var(--blood);border-color:var(--blood2)}
+.bk.on b,.bk.on span{color:#fff}
+.li{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 4px;color:inherit;text-align:left;font-size:1.08rem}
+.li b{font-family:Cinzel,serif;color:var(--blood2);min-width:3.4em;font-weight:500}
+.lt{flex:1;min-width:0}
+.lt.no{color:var(--dim);font-style:italic}
+.ck{width:26px;height:26px;border:1.5px solid var(--dim);border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;color:#fff;flex:none}
+.ck.on{background:var(--blood);border-color:var(--blood2)}
+#lst{margin-top:4px}
+.chk{max-width:420px;margin:12px auto 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.chk input{width:190px;text-align:center}
+#qr{font-size:.95rem;color:var(--silver);width:100%;text-align:center;min-height:1.4em}
+.note{max-width:720px;margin:10px 12px 0;padding:10px 12px;background:#3a1630;border:1px solid var(--blood);border-radius:8px;font-size:.9rem;cursor:pointer}
+@media(min-width:744px){.note{margin:10px auto 0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
+.chip{padding:9px 12px;border-radius:16px;border:1px solid var(--blood2);background:var(--bg);color:var(--ink);font:inherit;font-size:.92rem}
+.chip.nt{border-style:dashed;color:var(--dim);border-color:var(--dim)}
+.seg{display:flex;gap:6px;padding:0 0 10px}.seg button{flex:1}
+.seg .on{background:var(--blood);border-color:var(--blood2)}
+.abz{border-top:1px solid var(--line);margin-top:16px}
+.abz summary span{font-family:"IM Fell English",serif}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;padding:6px 0 12px}
+.bg{padding:10px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-align:center;color:var(--dim);font-size:.82rem}
+.bg b{display:block;font-family:Cinzel,serif;font-weight:500;font-size:.8rem;margin-bottom:2px}
+.bg.on{border-color:var(--blood2);color:var(--silver);box-shadow:0 0 10px #c42b4555}
+.bg.on b{color:var(--ink)}
+.tabs{overflow-x:auto;scrollbar-width:none;gap:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:10px 8px;font-size:.7rem}
+.acts{flex-wrap:wrap}
+.vn{color:var(--blood2);font-family:Cinzel,serif;font-size:.9rem}
+.vl{margin:16px 0 4px;color:var(--dim);font-family:Cinzel,serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.vt{white-space:pre-wrap;color:var(--ink);line-height:1.6}
+section h2{font-size:1.05rem;margin:20px 0 8px;color:var(--silver)}
+section h2:first-child{margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+<h1>Professor Zamorra</h1>
+<div class="sub" id="sub"></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="chk"><input id="qn" type="number" inputmode="numeric" min="1" placeholder="Habe ich Nr. …?" aria-label="Heftnummer prüfen"><div id="qr" aria-live="polite"></div></div>
+</header>
+<div class="note" id="bkn" hidden></div>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">Abhaken</button>
+<button role="tab" id="t2" aria-selected="false">Archiv</button>
+<button role="tab" id="t5" aria-selected="false">Stränge</button>
+<button role="tab" id="t4" aria-selected="false">Eintragen</button>
+<button role="tab" id="t3" aria-selected="false">Sicherung</button>
+</div>
+<main>
+<section id="p1"></section>
+<section id="p2" hidden></section>
+<section id="p3" hidden></section>
+<section id="p4" hidden></section>
+<section id="p5" hidden></section>
+</main>
+
+<div class="ov" id="ov"><div class="card">
+<h2 id="ovh"></h2>
+<label for="ti">Titel</label><input id="ti" autocomplete="off">
+<p><a id="ks" class="btn" target="_blank" rel="noopener" href="#">Klappentext im Internet suchen</a></p>
+<p><label for="zu">Klappentext</label></p><textarea id="zu"></textarea>
+<p><label for="no">Notizen</label></p><textarea id="no" style="min-height:80px"></textarea>
+<div class="acts"><button class="btn" id="cx">Abbrechen</button><button class="btn p" id="sv">Speichern</button></div>
+</div></div>
+
+<div class="ov" id="vw"><div class="card">
+<h2 id="vh"></h2><div class="vn" id="vn"></div>
+<p class="vl">Klappentext</p><div class="vt" id="vz"></div>
+<p class="vl">Notizen</p><div class="vt" id="vo"></div>
+<div class="acts"><button class="btn" id="vk">Klappentext suchen und eintragen</button><button class="btn" id="vr">↻ Refresh</button><button class="btn p" id="vx">Schließen</button></div>
+</div></div>
+<div class="ov" id="kw"><div class="card">
+<h2 id="kh"></h2><div class="vn" id="kn"></div>
+<p class="vl">1. Suche starten</p><p><a id="kl" class="btn p" target="_blank" rel="noopener" href="#">Suche starten</a></p>
+<p class="vl">2. Klappentext einfügen</p><textarea id="kz" aria-label="Klappentext" style="min-height:170px"></textarea>
+<div class="acts"><button class="btn" id="kc">Abbrechen</button><button class="btn p" id="kv">Speichern</button></div>
+</div></div>
+<script>
+var KEY="zamorra-v1",D={max:1700,own:{},info:{},neu:[]},cur=0;
+function load(){try{var r=localStorage.getItem(KEY);if(r){var x=JSON.parse(r);if(x&&x.own)D=x}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function owned(){return Object.keys(D.own).map(Number).sort(function(a,b){return a-b})}
+function head(){var c=owned().length;$("sub").textContent=c+" von "+D.max+" Heften im Archiv";$("bar").style.width=(D.max?c/D.max*100:0)+"%"}
+
+function r1(){
+ var open={};document.querySelectorAll("#p1 details[open]").forEach(function(d){open[d.dataset.b]=1});
+ var h='<div class="tools"><label for="mx">Höchste Nummer</label><input class="num" id="mx" type="number" min="1" value="'+D.max+'"></div>';
+ for(var s=1;s<=D.max;s+=100){var e=Math.min(s+99,D.max),c=0,g="";
+  for(var n=s;n<=e;n++){var on=D.own[n];if(on)c++;g+='<button class="n'+(on?' on':'')+'" data-n="'+n+'" aria-pressed="'+(on?'true':'false')+'">'+n+'</button>'}
+  h+='<details data-b="'+s+'"'+(open[s]?' open':'')+'><summary>'+s+" bis "+e+'<span>'+c+" / "+(e-s+1)+'</span></summary><div class="grid">'+g+'</div></details>'}
+ $("p1").innerHTML=h;
+ $("mx").onchange=function(){var v=parseInt(this.value,10);if(v>0){D.max=v;save();r1();head()}};
+ document.querySelectorAll("#p1 .n").forEach(function(b){b.onclick=function(){var n=b.dataset.n;
+  var nn=+n;if(D.own[n]){delete D.own[n];D.neu=D.neu.filter(function(x){return x!==nn})}else{D.own[n]=1;if(!autoT(nn)&&D.neu.indexOf(nn)<0)D.neu.push(nn)}
+  var on=!!D.own[n];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+  var d=b.closest("details"),c=d.querySelectorAll(".n.on").length,t=d.querySelectorAll(".n").length;
+  d.querySelector("summary span").textContent=c+" / "+t;save();head()}});
+}
+var filt=false;
+function r2old(){
+ var l=owned(),h='<div class="tools"><button class="btn" id="fl">'+(filt?'Alle zeigen':'Nur ohne Titel')+'</button></div>',k=0;
+ l.forEach(function(n){var i=D.info[n]||{};if(filt&&i.t)return;k++;
+  h+='<button class="row" data-n="'+n+'"><b>'+n+'</b><div>'+(i.t?'<div class="t"></div>':'<div class="open">Titel offen</div>')+(i.z?'<div class="s"></div>':'')+'</div></button>'});
+ if(!k)h+='<div class="empty">'+(l.length?'Alle Hefte haben einen Titel.':'Hake unter „Nummern“ deine Hefte an, dann erscheinen sie hier.')+'</div>';
+ $("p2").innerHTML=h;
+ document.querySelectorAll("#p2 .row").forEach(function(b){var i=D.info[b.dataset.n]||{};
+  var t=b.querySelector(".t"),s=b.querySelector(".s");if(t)t.textContent=i.t;if(s)s.textContent=i.z;
+  b.onclick=function(){edit(+b.dataset.n)}});
+ $("fl").onclick=function(){filt=!filt;r2()};
+}
+var blk=0;
+function r2(){
+ var h='<div class="blocks">';
+ for(var s=1;s<=D.max;s+=100){var e=Math.min(s+99,D.max),c=0;for(var n=s;n<=e;n++)if(D.own[n])c++;
+  h+='<button class="bk'+(blk===s?' on':'')+'" data-s="'+s+'" aria-pressed="'+(blk===s)+'"><b>'+s+'–'+e+'</b><span>'+c+' / '+(e-s+1)+'</span></button>'}
+ h+='</div><div id="lst"></div>';
+ $('p2').innerHTML=h;
+ document.querySelectorAll('#p2 .bk').forEach(function(b){b.onclick=function(){var s=+b.dataset.s;blk=(blk===s)?0:s;r2()}});
+ if(blk)list(blk);
+}
+function list(s){var e=Math.min(s+99,D.max),h='';
+ for(var n=s;n<=e;n++){var on=!!D.own[n];
+  h+='<button class="li" data-n="'+n+'"><b>'+n+'</b><span class="lt"></span><i class="ck'+(on?' on':'')+'" role="img" aria-label="'+(on?'vorhanden':'fehlt')+'">'+(on?'✓':'')+'</i></button>'}
+ $('lst').innerHTML=h;
+ document.querySelectorAll('#lst .li').forEach(function(b){var n=+b.dataset.n,i=D.info[n]||{},t=b.querySelector('.lt');
+  t.textContent=i.t||(D.own[n]?'Titel offen':'');if(!i.t)t.classList.add('no');b.onclick=function(){show(n)}})}
+function show(n){cv=n;var i=D.info[n]||{},on=!!D.own[n];
+ $('vh').textContent=i.t||'Titel offen';
+ $('vn').textContent='Heft Nr. '+n+(on?'':' · nicht in der Sammlung')+arcInfo(n);
+ $('vz').textContent=i.z||'Noch kein Klappentext eingetragen.';
+ $('vo').textContent=i.n||'Keine Notizen.';
+ $('vw').classList.add('on')}
+$('vx').onclick=function(){$('vw').classList.remove('on')};
+$('vw').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+function ks(){var q="Professor Zamorra "+cur+" "+$("ti").value.trim()+" Klappentext";$("ks").href="https://www.google.com/search?q="+encodeURIComponent(q)}
+function edit(n){cur=n;var i=D.info[n]||{};$("ovh").textContent="Heft Nr. "+n;$("ti").value=i.t||"";$("zu").value=i.z||"";$("no").value=i.n||"";$("ov").classList.add("on");ks();$("ti").oninput=ks;$("ti").focus()}
+$("cx").onclick=function(){$("ov").classList.remove("on")};
+$("sv").onclick=function(){D.info[cur]={t:$("ti").value.trim(),z:$("zu").value.trim(),n:$("no").value.trim()};if(D.info[cur].t)D.neu=D.neu.filter(function(x){return x!==cur});save();$("ov").classList.remove("on");head();tab(curTab)};
+
+function r3(){
+ $("p3").innerHTML='<h2>Sicherung als Datei</h2><p class="msg" id="bi"></p><div class="tools"><button class="btn p" id="a">Datei speichern</button><label class="btn" for="fi" style="cursor:pointer">Datei laden</label><input type="file" id="fi" accept=".json,application/json" hidden></div><p class="msg" id="mf"></p><h2>Nummern ohne Titel</h2><div class="tools"><button class="btn" id="b">Anzeigen</button></div>'+
+ '<p class="msg" id="m">Kopiere den Text und schick ihn mir, ich suche dir die Titel.</p>'+
+ '<textarea id="tx" aria-label="Sicherung"></textarea><div class="tools"><button class="btn" id="c">Kopieren</button><button class="btn" id="d">Aus Text laden</button></div>';
+ $("a").onclick=async function(){var tx=JSON.stringify(D),fn="zamorra-sicherung-"+new Date().toISOString().slice(0,10)+".json",mf=$("mf"),dl=null;
+ try{dl=await claude.use("downloads")}catch(e){}
+ if(dl){try{await dl.save({filename:fn,data:tx});mf.textContent="Sicherung gespeichert.";markBk()}catch(e){mf.textContent=e&&e.code==="declined"?"Abgebrochen.":(e&&e.code==="host_unavailable"?"Dieses Gerät kann hier keine Dateien speichern.":"Speichern nicht möglich.")}return}
+ try{var u=URL.createObjectURL(new Blob([tx],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);mf.textContent="Sicherung wird gespeichert.";markBk()}catch(e){mf.textContent="Speichern ist hier nicht möglich."}};
+bkInfo();$("fi").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var x=JSON.parse(rd.result);if(!x||!x.own)throw 0;D=x;D.neu=D.neu||[];D.info=D.info||{};save();head();$("mf").textContent="Sicherung geladen: "+Object.keys(D.own).length+" Hefte."}catch(e){$("mf").textContent="Das ist keine gültige Sicherung."}};rd.readAsText(f);this.value=""};
+ $("b").onclick=function(){var l=owned().filter(function(n){return !(D.info[n]&&D.info[n].t)});$("tx").value=l.join(", ");$("m").textContent=l.length+" Hefte ohne Titel."};
+ $("c").onclick=function(){var t=$("tx");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("m").textContent=ok?"Kopiert.":"Text markiert, bitte selbst kopieren."};
+ $("d").onclick=function(){try{var x=JSON.parse($("tx").value);if(!x||!x.own)throw 0;D=x;D.neu=D.neu||[];D.info=D.info||{};save();$("m").textContent="Sicherung geladen.";head()}catch(e){$("m").textContent="Das ist keine gültige Sicherung."}};
+}
+
+var PROMPT0="Ich sammle die Heftromanserie „Professor Zamorra“ und pflege dazu eine kleine App. Deine Aufgabe: Ich schicke dir bis zu 10 Heftnummern. Recherchiere zu jeder Nummer per Websuche den Titel und fasse den Inhalt kurz zusammen.\n\nAntworte ausschließlich in diesem Format, genau eine Zeile pro Heft, ohne Einleitung, ohne Nachwort, ohne Aufzählungszeichen und ohne Formatierung:\nNummer | Titel | Beschreibung\n\nRegeln:\n- Die Beschreibung hat zwei bis vier Sätze, steht auf Deutsch in einer einzigen Zeile und enthält keinen senkrechten Strich.\n- Verrate nicht das Ende der Geschichte.\n- Erfinde nichts. Wenn du Titel oder Inhalt nicht sicher findest, schreibe als Titel „Titel unbekannt“ und als Beschreibung „Keine gesicherten Angaben gefunden.“\n- Ton: sachlich, mit einem Hauch Dämonisches und Mystisches, aber ohne Ausschmückung.\n\nSpäter schicke ich dir manchmal eine einzelne Nummer mit einer Korrektur. Antworte dann im selben Format mit genau einer Zeile.\n\nBeginne jetzt. Meine Nummern folgen in der nächsten Nachricht.";
+var PROMPT="Ich sammle die Heftromanserie „Professor Zamorra“ und pflege dazu eine kleine App. Deine Aufgabe: Ich schicke dir bis zu 10 Heftnummern. Suche zu jeder Nummer per Websuche den Titel.\n\nAntworte ausschließlich in diesem Format, genau eine Zeile pro Heft, ohne Einleitung, ohne Nachwort, ohne Aufzählungszeichen und ohne Formatierung:\nNummer | Titel\n\nRegeln:\n- Keine Beschreibung, keine Autoren, nichts weiter.\n- Erfinde nichts. Wenn du den Titel nicht sicher findest, schreibe „Titel unbekannt“.\n- Der Titel steht genau so da, wie er auf dem Heft steht.\n\nSpäter schicke ich dir manchmal eine einzelne Nummer zur Prüfung. Antworte dann im selben Format mit genau einer Zeile.\n\nBeginne jetzt. Meine Nummern folgen in der nächsten Nachricht.";
+function cpy(id,mid){var t=$(id);t.focus();t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$(mid).textContent=ok?"Kopiert.":"Text markiert, bitte selbst kopieren."}
+function fill(){var l=D.neu.slice().sort(function(a,b){return a-b});$("nw").value=l.join(", ");
+ $("m4").textContent=!l.length?"Keine neuen Hefte. Hake unter „Nummern“ neue Hefte an.":(l.length>10?l.length+" Nummern: schick sie am besten in zwei Runden.":l.length+" neue Hefte.")}
+function r4(){
+ $("p4").innerHTML='<h2>Neu hinzugefügt</h2><p class="msg" id="m4"></p><textarea id="nw" readonly aria-label="Neu hinzugefügt" style="min-height:70px"></textarea><div class="tools"><button class="btn p" id="cn">Kopieren</button><button class="btn" id="ln">Liste leeren</button></div>'+
+ '<h2>Antwort einfügen</h2><textarea id="an" aria-label="Antwort" placeholder="Nummer | Titel"></textarea><div class="tools"><button class="btn p" id="zz">Zuordnen</button></div><p class="msg" id="m5"></p>'+
+ '<h2>Noch auszufüllen</h2><p class="msg" id="mc"></p><div class="tools"><button class="btn" id="kt">Titel aus Katalog eintragen</button></div><div class="chips" id="ch"></div><h2>Korrigieren</h2><div class="tools"><label for="kn">Nummer</label><input class="num" id="kn" type="number" min="1"><button class="btn" id="kb">Öffnen</button></div><p class="msg" id="m6"></p>'+
+ '<h2>Prompt für einen neuen Chat</h2><textarea id="pr" readonly aria-label="Prompt" style="min-height:240px"></textarea><div class="tools"><button class="btn p" id="cp">Kopieren</button></div><p class="msg" id="m7"></p>';
+ $("pr").value=PROMPT;fill();chips();
+ $("cn").onclick=function(){cpy("nw","m4")};
+ $("cp").onclick=function(){cpy("pr","m7")};
+ $("ln").onclick=function(){D.neu=[];save();fill()};
+ $("zz").onclick=function(){var ok=0,skip=[],bad=0;
+  $("an").value.split(/\r?\n/).forEach(function(z){z=z.trim();if(!z)return;var p=z.split("|");if(p.length<2){bad++;return}
+   var n=parseInt(p[0].replace(/\D/g,""),10);if(!n){bad++;return}
+   if(!D.own[n]){skip.push(n);return}
+   var old=D.info[n]||{};D.info[n]={t:p[1].trim(),z:p.length>2?p.slice(2).join("|").trim():(old.z||""),n:old.n||""};D.neu=D.neu.filter(function(x){return x!==n});ok++});
+  save();fill();var m=ok+" Hefte zugeordnet.";if(skip.length)m+=" Nicht im Archiv: "+skip.join(", ")+".";if(bad)m+=" "+bad+" Zeilen ohne Format.";
+  $("m5").textContent=m;if(ok&&!skip.length&&!bad)$("an").value=""};
+ $("kb").onclick=function(){var n=parseInt($("kn").value,10);if(!n||!D.own[n]){$("m6").textContent="Diese Nummer ist nicht im Archiv. Hake sie zuerst an.";return}$("m6").textContent="";edit(n)};
+}
+var sq='',flt=0;
+function head(){var c=owned().length;$('sub').textContent=c+' von '+D.max+' Heften im Archiv';$('bar').style.width=(D.max?c/D.max*100:0)+'%';
+ var b=D.bk,n=b?Math.max(0,c-b.n):c,el=$('bkn');
+ if(c>=10&&n>=10){el.textContent=(b?n+' neue Hefte seit der letzten Sicherung.':'Noch keine Sicherung.')+' Tippe hier, um jetzt zu sichern.';el.hidden=false}else el.hidden=true}
+$('bkn').onclick=function(){tab(3)};
+function markBk(){D.bk={t:Date.now(),n:owned().length};save();bkInfo();head()}
+function bkInfo(){var b=D.bk,el=$('bi');if(!el)return;el.textContent=b?('Letzte Sicherung: '+new Date(b.t).toLocaleDateString('de-DE')+', seitdem '+Math.max(0,owned().length-b.n)+' neue Hefte.'):'Noch nie gesichert.'}
+function qc(){var n=parseInt($('qn').value,10),r=$('qr');r.textContent='';
+ if(!n)return;
+ if(n<1||n>D.max){r.textContent='Die höchste Nummer ist '+D.max+'.';return}
+ var i=D.info[n]||{};
+ if(D.own[n]){r.textContent='Ja, Nr. '+n+' hast du'+(i.t?': '+i.t:'.')}
+ else{r.textContent='Nr. '+n+(CAT[n]?' ('+CAT[n]+')':'')+' fehlt dir noch.';var b=document.createElement('button');b.className='btn p';b.style.marginLeft='8px';b.textContent='Habe ich jetzt';b.onclick=function(){D.own[n]=1;if(!autoT(n)&&D.neu.indexOf(n)<0)D.neu.push(n);save();head();qc();tab(curTab)};r.appendChild(b)}}
+$('qn').oninput=qc;
+function chips(){var h=$('ch');if(!h)return;$('kt').onclick=function(){var k=0;owned().forEach(function(n){if(!(D.info[n]&&D.info[n].t)&&autoT(n))k++});save();chips();$('mc').textContent=k+' Titel aus dem Katalog ergänzt.'};var l=owned().filter(function(n){var i=D.info[n]||{};return !i.t||!i.z});h.innerHTML='';
+ $('mc').textContent=l.length?(l.length+' Hefte ohne Titel oder Klappentext. Tippe eine Nummer an.'):'Alles ausgefüllt.';
+ l.slice(0,80).forEach(function(n){var b=document.createElement('button');b.className='chip'+((D.info[n]||{}).t?'':' nt');b.textContent=n;b.onclick=function(){edit(n)};h.appendChild(b)});
+ if(l.length>80){var p=document.createElement('span');p.className='msg';p.textContent='… und '+(l.length-80)+' weitere';h.appendChild(p)}}
+function mk(n){var on=!!D.own[n],i=D.info[n]||{},b=document.createElement('button');b.className='li';
+ var a=document.createElement('b');a.textContent=n;var t=document.createElement('span');t.className='lt'+(i.t?'':' no');t.textContent=i.t||CAT[n]||(on?'Titel offen':'');
+ var c=document.createElement('i');c.className='ck'+(on?' on':'');c.setAttribute('role','img');c.setAttribute('aria-label',on?'vorhanden':'fehlt');c.textContent=on?'✓':'';
+ b.appendChild(a);b.appendChild(t);b.appendChild(c);b.onclick=function(){show(n)};return b}
+function fill2(el,arr){el.innerHTML='';arr.forEach(function(n){if(flt===1&&!D.own[n])return;if(flt===2&&D.own[n])return;el.appendChild(mk(n))});
+ if(!el.firstChild){var p=document.createElement('div');p.className='empty';p.textContent='Nichts gefunden.';el.appendChild(p)}}
+function list(s){var a=[];for(var n=s;n<=Math.min(s+99,D.max);n++)a.push(n);fill2($('lst'),a)}
+function srch(){var q=sq.trim().toLowerCase(),res=$('res'),bw=$('bw');
+ if(!q){res.innerHTML='';bw.hidden=false;return}
+ bw.hidden=true;var a=[];
+ for(var n=1;n<=D.max;n++){var i=D.info[n]||{};if(String(n)===q||((i.t||'')+' '+(i.z||'')+' '+(i.n||'')).toLowerCase().indexOf(q)>-1)a.push(n)}
+ fill2(res,a.slice(0,100))}
+function badges(){var el=$('bd');if(!el)return;var c=owned().length,t=0,z=0,full=0,cnt=0;
+ Object.keys(D.info).forEach(function(k){var i=D.info[k];if(i&&i.t)t++;if(i&&i.z)z++});
+ for(var s=1;s+99<=D.max;s+=100){var all=true;for(var m=s;m<s+100;m++)if(!D.own[m]){all=false;break}if(all)full++}
+ var B=[['Erstes Heft','1 Heft',c>=1],['Zehn Siegel','10 Hefte',c>=10],['Fünfundzwanzig','25 Hefte',c>=25],['Halbes Hundert','50 Hefte',c>=50],['Hundert Seelen','100 Hefte',c>=100],['Dämonenjäger','250 Hefte',c>=250],['Archivar der Finsternis','500 Hefte',c>=500],['Tausend Nächte','1000 Hefte',c>=1000],['Der Anfang','Heft Nr. 1',!!D.own[1]],['Jubiläum','Heft Nr. 1000',!!D.own[1000]],['Voller Hunderter','Ein Block komplett',full>=1],['Fünf Hunderter','5 Blöcke komplett',full>=5],['Titelkenner','50 Titel eingetragen',t>=50],['Chronist','25 Klappentexte',z>=25]];
+ el.innerHTML='';B.forEach(function(x){if(x[2])cnt++;var d=document.createElement('div');d.className='bg'+(x[2]?' on':'');var b=document.createElement('b');b.textContent=x[2]?x[0]:'???';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));el.appendChild(d)});
+ var sm=document.querySelector('.abz summary');if(sm)sm.innerHTML='Abzeichen<span>'+cnt+' / '+B.length+'</span>'}
+function r2(){
+ var h='<input id="sq" type="search" placeholder="Suchen: Titel, Stichwort, Notiz oder Nummer" aria-label="Suche" style="margin-bottom:10px">'+
+ '<div class="seg" role="group"><button data-f="0">Alle</button><button data-f="1">Vorhanden</button><button data-f="2">Fehlt</button></div><div id="res"></div><div id="bw"><div class="blocks">';
+ for(var s=1;s<=D.max;s+=100){var e=Math.min(s+99,D.max),c=0;for(var n=s;n<=e;n++)if(D.own[n])c++;
+  h+='<button class="bk'+(blk===s?' on':'')+'" data-s="'+s+'" aria-pressed="'+(blk===s)+'"><b>'+s+'–'+e+'</b><span>'+c+' / '+(e-s+1)+'</span></button>'}
+ h+='</div><div id="lst"></div></div><details class="abz"><summary>Abzeichen</summary><div class="bd" id="bd"></div></details>';
+ $('p2').innerHTML=h;$('sq').value=sq;
+ $('sq').oninput=function(){sq=this.value;srch()};
+ document.querySelectorAll('#p2 .seg button').forEach(function(b){b.className='btn'+(+b.dataset.f===flt?' on':'');b.onclick=function(){flt=+b.dataset.f;r2()}});
+ document.querySelectorAll('#p2 .bk').forEach(function(b){b.onclick=function(){var s=+b.dataset.s;blk=(blk===s)?0:s;r2()}});
+ if(blk)list(blk);srch();badges()}
+var CAT={};
+function addCat(s,str){str.split('|').forEach(function(t,i){CAT[s+i]=t})}
+function autoT(n){if(!CAT[n])return false;var i=D.info[n]||(D.info[n]={});if(!i.t)i.t=CAT[n];D.neu=D.neu.filter(function(x){return x!==n});return true}
+addCat(1001,'Tod auf Avalon|Herrscher der Ruinenstadt|Unter dem Schattendom|Sterbende Welt|Drachentöter|Das Schwert von Babylon|Der Opfergang|Die Brut|Tödliche Besessenheit|Elektras Sehnsucht|Krieger des Lichts|Seelenjagd|Die 1000 Tode des Robert T.|Visionen der Angst|Jagd auf Baba Yaga|Vassagos Schmerz|Der Feind meines Feindes|Herrin der Geisterstadt|Khiroc|Croatoan|Die Ruinen von Choquai|Worte der Angst|Das andere Leben|Schatten über Eden|Am Ende des Tunnels|Unter dem Schwertmond|Der Schatten der Welt|Boreas´Gier|Aufbruch zur Angst|Reise in die Finsternis|Aufstand der Cyborgs|Wasser des Verderbens|Die sterbende Stadt|Die Wehen der Zukunft|Gefährliche Verbündete|Älter als die Zeit|Die Erste Legende|Bündnis der Hölle|Die Wasser des Baikal|Diebstahl des Heiligsten|Im Bann des Zirkels|Die vergessene Pforte|Der Preis des Sterbens|Tendykes Wut|Welten wie Fliegen|Der Jahrtausendplan|Tötet Kuang Shi!|Das ewige Choquai|Rebell der Kristallwelt|Die Adern der Welt|Am Ende des Weges|Feuer in El Paso|Tag der Entscheidung|Die Seelenstadt|Der Bargor|Saras Schicksalsprüfung|Zwischen den Welten|Wenn der Tod lacht|Der König von Babylon|Die Geburt der Erinnerung|Schattenwelt|Die Zeitenwanderer|Der Satanische Pfad|Das sterbende Land|Seelenfrost|Schattenstadt|Teufelstango mit Vassago|Feuer und Asche|Die Schattenschmiede|Codename Nightfall|Spiel um den Höllenthron|Hexenjagd|Das Blut der Sonne|Götterdämmerung|Nacht der Engel|Höllenflug|Gut und Böse|Der Blutstein|Der Befehl der Herrin|In der Höhle des Teufels|Der Leichenbitter|Die Ausrottung|S.O.S. Antoinette|Sturm auf die Seelenstadt|Nekropole Paris|Der Ruf|Der Sand des Lichts|Grenze zur Unendlichkeit|Ein Engel von Jenseits der Nacht|Blut und Sand|Götter der Arena|Die unsterblichen Schatten|Fächer der Unsterblichen|Licht und Dunkelheit|Die glücklichen Toten|Nostradamus|Gefangene der Anderswelt|Die Quelle des Übels|Liebchen|Requiem');
+addCat(1101,'Monument der Stille|Am Ende aller Zeit|Die tickende Stadt|Das glimmende Reich|Das Voynich-Manuskript|Angriff auf LEGION|Tod auf dem Gelben Meer|Speer des Schicksals|Der sphärische Junge|Äon|In tiefsten Tiefen|Elfenkrieg|Das Blut der sieben Hügel|Grab der Vergangenheit|Die ewig tote Stadt|Das Land des Teufels|Familiengeheimnisse|Die Martyrien des Emerec Rifaud|Zombie-Terror aus dem Handy|Leichenwürmer aus dem All|Der Gott der Asche|Krakatau|Das silberne Herz|Höllenwölfe|Engel der Geisterstadt|Leviathan|Die Bestie von Valetta|Kryostase|Die Stadt unter dem Friedhof|Die Braut der Leichenwürmer|Dreizehn Schwestern|Das Auge des Dämons|Die Hexe von Venedig|Endstation Ewigkeit|Sehnsucht nach der Hölle|Verwunschene Wasser|Der Frostjahrmarkt|Das Ende der Saison|Rabendämmerung|Operation Hongkong|Vereint|Krieg zweier Welten|Im Schloss jenseits der Zeit|Erbe der Vergangenheit|Unter dem Aschemond|Sonnen der Magie|Flucht in die Hölle|Der Professor und der Spieler|Beste Freunde|Am Abgrund der Zeiten|Der Tod hat 1000 Augen|Das Dorf der Verdammten|Die Untoten von Port-Au-Prince|Die Kinder des Golem|Der Fluch von Leipzig|Gefangen im Totenhaus|Der Prediger von Lucifer|Hotel Lilith|Geboren an Halloween|Blutmond|Dunkle Geliebte|Der kalte Tod|Der ungebetene Gast|Der Totengräber|Das Mädchen und der Rattenfänger|Anatomie des Todes|Ophelias Rache|Schatten über Torun|Die Bestie|Der Alchemist des Augenblicks|Schöpfung|Schwarzer Sabbat|Hüter des Grals|Kampf um den Gral|Geh zum Teufel, Zamorra!|Verliere dein Gesicht|Bestien aus dem Subraum|Grabgesang|Der Teufel aus der Flasche|Der Kopf der Kreatur|Wächter der Geisterstadt|Der Finger der Furcht|Die Nacht der Bestie|Zeit der Phantome|Der Geist des Hauses|Welt der Schatten|Der Schädelwald|Zeit-Parasiten|Die Macht des dunklen Rächers|Die Loge des Dämons|999|Der Appetit des Bösen|Saras Saat|Das Wispern im Efeu|Wenn das Böse wiederkehrt...|Der Satan von Lübeck|Roggenbuk|In den Fängen der Taiga|Das lauernde Böse|Tanz des Satyrs');
+addCat(1201,'Wüstentod|Die Chimäre aus der Urzeit|Svantevits Erben|Versunkene Göttin|Ein Flüstern in der Tiefe|Ritter der Nacht|Orden der Nacht|Festung der Nacht|Die toten Mönche von Llamphong|Ab der Grenze zum Wahnsinn|Was einen nicht umbringt|Das Blut von Romulus|Die Schwestern der Wölfe|Die Gärten der Finsternis|Blume der Verdammnis|Das Schloss der 1000 Geister|Die Feuerfee|Die Rache des Khans|Die Blutschule der Madame Esced|Jäger des verfluchten Grabes|Thron der Macht|Die Stadt der Toten|Das Haus des Mister Blood|Der Albtraum-Sammler|Virus-Alarm!|Die Stunde des Barons|An den Gestanden der Hölle|Druidenfluch|Alte Seelen|Die vergessene Kolonie|Tötet Stygia!|Ein Wiegenlied für den Titanen|Ein fast perfekter Tag...|Invasion der Killerhörnchen|Am Höllengrund|Unheilige Erde|Finale in der Todeszone|Weltraumengel|Steinerne Flut|Die Toten aus dem Weihnachtsland|Des Teufels Regeln|Gefangen im Zeitverlies|Comtesse Sanglante – Herrin des Blutes|Bestien der Nacht|Das Dorf der roten Hexen|Die furchtbare Welt des Monsieur Mystique|Das Grauen von Sunningdale|Die Schiffbrüchigen der Zeit|Der Chronist des Grauens|12:50|Versuchung|Unwillkommene Brut|Der steinerne Blick|Insel des Grauens|Der mordende Geisterritter|Bis die Teufel kamen|Skolombo – Die Hexenkinder von Nigeria|Tabeas Totentanz|Der Werlöwe|Der Sternenelefant|Tränen aus Stein|Mörder, die durch Wände gehen|Ifrit – Aus Feuer geboren|Bluthund des Erhabenen|Der Dämon und seine Hexe|Der Zwergenmacher|Im Bann der Königskobra|Die Götter der Polarnacht|Para-Geister|Unter Einfluss|Stern des Bösen|Das Feld der weinenden Krieger|Homunkulus|Höllenzwang|Katakomben des Schreckens|Das Zeitgeschwür|Das Zeitenschiff|Seelentiere|Zug des Grauens|Der Mann aus dem Westen|Dämonen-Inferno|Mummenschanz|Vom Teufel entführt|Der Dhyarra-Friedhof|Benacus|Schatten der Vergangenheit|Die guten Toten|Niemandsleben|Angriff der Fischköpfe|Ein Dorf in Hass|Henkersblut|Der Mentalparasit|Demonic World|Schatten über Wardenclyffe|Der Schattenwanderer|Para-Mutanten|Blutgericht der Leichenfresser|Monster KI|Samantha');
+addCat(1300,'Im Labyrinth des Wahnsinns|Die Flammenrose|Die Ausgeburt|Gestrandet|Flüsternde Schatten|Der Fluch von Saint-Cyriac|Der Vatikan muss sterben|Die Rückkehr des Dorian Grey|Der Fluch von KwaZulu-Natal|Nachts in Shanooka|Ghoul-Gemetzel|Der knöcherne Tomahawk|Kinder des Zwielichts|Grauen im Brockenhotel|Melisende|Der Teufel kommt an Halloween|Das Ende einer Ära|Der Morgen der Nacht|Wege der Unsterblichkeit|Der Geist der Weihnacht|In Flammen|Das Schwert des Michael|Der Butler|Die Geisterschlacht|Lost Place|Das Lied der Loreley|Black Goo – Schwärze des Grauens|Der Gottkaiser|Die Kirche der Verdammten|Der Unterschlupf|Die Rache des Doktor Moreau|Circus Obscura|Der Fluch der bösen Puppen|Der Puppenmeister|Im Bann des Spiritus Rector|Ein wahrer Held|Der Fluch von Tin Yarsen|Das Grauen von Tin Yarsen|McKenzies magischer Buchladen|Im Schatten der Lamia|Der Schläfer von Mosi-oa-Tunya|Schwarzer Himmel|Das Phantom der grünen Steine|Schwanengesang|Lukrezia|Weihnachtliche Heimsuchung|Flammendes Finale|Der Albtraum-Mahr|Krieger der Rebellion|Der Herr der Hölle|Der Governor schlägt zurück|Die Erben des Gottkaisers|Im Pandämonium|Das Dorf der Bösen Träume|Entführt in die Albtraumwelt|Mister Skeleton|Die Maske aus der Hölle|Der steinerne Schrecken|Das Monster von Manhattan|Die Phantome von Mallorca|Der Ruf der Sirenen|Mitternachts-Türen|Wald der verdammten Seelen|Stirb auf Ash´Beloon!|Symphonie der Verdammnis|Der Inka-Magier|Todes-Tarot|Zombie-Tours|Teuflische Videos|Remake des Grauens|Lord Terror|Der Rutengänger|Die Nacht der Hexen');
+addCat(1,'Das Schloß der Dämonen|Das Dorf der versteinerten Monster|Die Teufelsklause|Im Totenreich des Ghouls|Der Scharfrichter|In den Klauen der Mumie|Die Nacht der mordenden Leichen|Der Werwolf|Der Hexenmeister|Das würgende Skelett|Das Todesschloß|Der Dämonenknecht|Die Knochengrube|Der Schreckenskult|Der Morddämon|In den Klauen der Vampire|Wolfsnacht|Die Hexenschwestern|Die Schreckenskammer|Die Rache der Medusa|Satans eigene Schrift|Der Todesfluß|Bei Vollmond kommt das Monster|Bestien aus dem Schattenreich|Der Satansdiener|Die Braut des Henkers|Die Grotte der Gerippe|Invasion der Monster|Das Ungeheuer aus dem Eis|Der Höllen-Lord|Die Tiefsee-Monster|Der Schädeljäger|Die Dämonengöttin|Das Teufelsauge|Draculas Erbe|Das Rätsel von Schloß Montagne|Der Zombie-Macher|Sie kamen aus dem Schattenreich|Turm der Verlorenen|Die Nebelgeister|Die Treppe ins Nichts|Herr der wilden Wasser|Die Geister-Lady|Der Flammenteufel|Der Höllensumpf|Das Haus der Verfluchten|Die Geisterfürstin|Die Dämonen aus dem Eis|Der Blaue Tod|Der Stein des Satans|Das Schiff der toten Seelen|Der Teufelsring|Der Hexer aus der Todeszelle|Die Schlucht der Vampire|Die Nacht der gelben Kutten|Die Teufelshöhle|Der Höllenschlund|Meer der mordenden Hände|Der Dämon aus der Tiefe|Das Kastell der Toten|Der Hexenberg|Der tödliche Zauber|Der Hüter des Bösen|Die Mühle der Toten|Hata, die Hexe aus dem Sumpf|Dämonenrache|Der Teufelskrake|Die Geisternacht|Das Gericht der Toten|Die Brücke ins Jenseits|Panik in der Geisterhöhle|Die Ruine des Hexers|Die Insel des Zyklopen|Söldner des Teufels|Das tödliche Tagebuch|Oase der Verfluchten|Das Phantom der Insel|Im Geisterreich der Wikinger|Das Gespenster-Schiff|Zanos, des Teufels rechte Hand|Die Hexe von Los Angeles|Die Falle im Todesschloß|Als die Knochenreiter kamen ...|Schreie in der Hexengruft|Der Feuergötze|Das Floß der Verdammten|Im Schloß des teuflischen Zwerges|Der Guru aus dem Totenreich|Der Dämonenschatz|Satans Doppelgänger|Lucifers Bücher|Arena der Verdammten|Vlado - der Schreckliche|Das Grauen lauert in Soho|Yama, der Totengott|Die Seelenfänger|Das Höllentor|Im Labyrinth der grünen Henker|Hexennacht|Die Schule der Dämonen|Die Menschentiger|Die Horde aus dem Jenseits|Im Bannstrahl des Verfluchten|Die Stieftochter des Teufels|Rückkehr aus dem Geistergrab|Der Komet aus der Hölle|Die Hand des Hexers|Die fliegenden Skelette|Das Alptraum-Mädchen|Die Geistergrotte|Lockruf aus dem Jenseits|Das Hexendorf|Das Dämonen-Raumschiff|Verschollen in der Jenseitswelt|Der Kampf mit den Höllengeistern|König der Vampire|Spuk aus den Wolken|Der Drachengott von Bali|Königin der Seelenlosen|Die Stunde der Vampire|Horror-Urlaub|Nachts, wenn der Todesbote kommt...|Der Spinnen-Dämon|Das Flammenschwert|Der Teufel aus dem Orient|Merlin, der Magier|Der grüne Spuk|Die Hexe aus dem Fluß|Die Vampir-Lady|Der Unheimliche aus Lemuria|Druiden-Rache|Der Schwarze Graf|Der Mumienfürst|Die Goldene aus der Geisterstadt|Die unheimliche Gräfin|Clan der Vampire|Luzifers Ende|Der Höllensohn|Wo der Werwolf lauert|Der Dybbuk|Die Hexe vom Schädelfelsen|Das Geheimnis des Teufelshügels|Das Monster aus der Vergangenheit|Gefangen in Lemuria|Turm der toten Seelen|Vanessas Schreckensnacht|Invasion der Vampire|Die Stadt der Ungeheuer|Der Endzeit-Dämon|Der Sarg des Vampirs|Die Teufelsdingos|Der Tod aus der Urne|Die kleinen Riesen|Der Schädelberg|Gefangen im Horror-Haus|König der Druiden|Die Hexe und der Höllensohn|Der Panthermann|Seance des Schreckens|Das Monster mit dem Fliegenkopf|Zamorras Sarg|Die Besessenen|Der Hexenhenker|Die Truhe des Schreckens|Nocturno - Herrscher der Nacht|Das Werwolf-Mädchen|Horror-Hochzeit|Satansparty|Flucht vor dem Teufel|Entführt in die Schattenwelt|Hexenreigen|Saat der Vampire|Zombie-Fieber|Der Teufelsdiener|Amoklauf der Cyborgs|Schamanen-Terror|Todeskuß der Schwarzen Lady|Stadt der toten Seelen|Der unheimliche Ritter|Die Horror-Katzen|Das Höllenfeuer|Die Seelenfresser|Der Mann, der das Grauen erbte|Der Krakengötze|Der Held von Zartas|Das Zauberschwert|Duell der Dämonen|Die Gigantenschlacht|Am Schreckensfluß|Die Dämonenfürsten|Damons letzter Kampf|Die Todessekte|Duell der Magier|Die Stadt der Ungeheuer|Im Schloß der Bestien|Flucht vor den Riesenspinnen|Horror-Träume|Das Höllen-Orchester|Phantom der Lüfte|Der Pakt mit dem Satan|Die Teufelsschatten|Die Rache der Toten|Die Geisterfrau|Herr der Grünen Hölle|Der Tiefsee-Schrecken|Rache aus dem Grab|Der Steinriese erwacht|Die sieben Leben des Vampirs|Ein Souvenir aus der Hölle|Der Magier aus dem Drachenschloß|Die Nacht in der Schreckensburg|Satans siebenter Finger|Amazonen-Rache|Todeswind|Einmal Dämon - Einmal Mensch|Der Pharaonenfluch|Das Gespensterschiff|Grauen in der blauen Stadt|Das Grab im Korallenriff|Die Stunde der Ghouls|Satans Tagebuch|Im Schloß der Riesen|Rückkehr des Pharaos|Fluch der Erdgeister|Das Lavamonster|Dämonen-Billard|Gefangen in der Totenstadt|Ratten-Tanz|Der Schwarze Druide|Im Land des Unheils|Wenn es Nacht wird in Soho|Plutons Zauberbuch|Gejagt von den Dämonen-Schatten|Das Rätsel von Stonehenge|Disco-Vampir|Höllischer Regen|Die Satans-Gnome|In der Voodoo-Hölle|Das Erbe des Zauberers|Das Schwert im Jadestein|Der Dämonen-Schneider|Shengs Racheschwur|Asyl der Gespenster|Der Eulenmann|Rallye mit dem Teufel|Fähre aus dem Jenseits|Vampir-Terror|Spinnenbrut|Bestie kam um Mitternacht|Der Höllensohn|Der Erbe des Bösen|Satans Schattenspiele|Todesurteil für Zamorra|Geister-Party|Als die Pflanzen Rache nahmen|Der Höllen-Salamander|Der Teufel mit dem Lorbeerkranz|Der Dämonensauger|Messalinas Höllentrank|Die Mitternachts-Hexe|Im Bann der Tiermenschen|Leonardos Knochenhorde|Wenn die Totengeister schreien|Das Schlangen-Monstrum|Todesschwadron|Der Flammengürtel|Dämon der sieben Meere|Traumschiff des Schreckens|Der Höllen-Spiegel|Mondnacht der Wölfe|Hexen-Zauber|Gorgonenfluch|Die Sekte aus dem Jenseits|Astrano - Herr der Geister|Der Fluch des Ägyptergrabes|Ghouls in der Stadt|Dämonenschlacht um Troja|Tupilak, das Schneemonster|Der Zauberer von Venedig|Entscheidung am Teufelsfelsen|Die Höhlen des Schreckens|Amoklauf der Amazone|Kampf um den Macht-Kristall|Gehirn-Gespenster|In den Tiefen von Loch Ness|Als der weise Merlin starb|Herrscher über tausend Geister|Dämonen-Orakel|Kassandras Tiefseefluch|Verhext, verflucht, getötet|Medusas Höllenschwester|Sieben Seelen für den Dämon|Im Netz des Vampirs|Das Grauen wohnt in toten Augen|Der Schädel des Zauberers|Manege der Geister|Straße in die Hölle|Im Haus der schlimmen Träume|Das Lagunen-Monstrum|Die Dynastie der Ewigen|Angkor - ein Land wie die Hölle|Dämonen in Dallas|Das magische Attentat|Des Satans höllischer Trick|Zamorras schwerste Prüfung|Die Erde spie den Schrecken aus|In der Lavahölle|Todespfeile aus dem Jenseits|Der Horror-Alchimist|Welt der Mörder-Monde|Duell in der Hölle|Mumienfluch|Der Blutgraf erwacht|Die schwarze Macht|Medusas Schreckensnacht|Krakenfluch|Der Seelenschmied|Die Zombie-Hexe von Tahiti|Im Würgegriff des roten Dämons|Verloren im Höllensumpf|König der Ghouls|Leonardos Höllenwurm|Herrin der Vampirburg|Duell der Teuflischen|Die Loge der Henker|Burg der tausend Schrecken|Wer die Blutfrau lockt|Die Bestie aus dem Todestal|Astaroths Höllenbote|Der Seelen-Wächter|Urwelt-Horror|Inferno|Teris grausame Träume');
+addCat(334,'Der Hexenspiegel|Zentaurenfluch|Die Todesmaske|Satans tödliche Brut|Grauen in der Geisterstadt|Walpurgisnacht|Sinfonie des Schreckens|Jagd nach dem Amulett|Schädeltanz|Der Berater des Teufels|Die Hexe von Nottingham|Satans Schlangen-Kult|Der Kobra-Dämon|Attacke der Spinnen-Monster|Henker der Hölle|Das Dhyarra - Inferno|Wo der Teufel lacht|Jäger der Nacht|Die Bestie von Neapel|Die Vampirkutsche|Toteninsel Teneriffa|Monster aus dem Mörderwald|Die Tarot-Hexe|Wenn Sparks Dämonen jagt|Bestien der Nebelwelt|Die Teufelsvögel von Bombay|Mörder-Magie|Am Tor zur Hölle|Der Rachegeist von Houston|Der Werwolf von Alaska|Mongolenfluch|Im Tempel des Todes|Er kam aus der Tiefe|Der Hexenbaum|Alptraumzeit|Jagd nach dem Zauberschwert|Gestrandet im Jenseits|Der unheimliche Dschinn|Monster in Marrakesch|Echsenmenschen greifen an|Der Vogeldämon|Die Mörder-Druidin|Der Turm des Ungeheuers|Dämonenkrieg in Frisco|Mörder-Totem|In der Feuerfalle|Jagd auf die Teuflische|In der Schlangengruft|Claudines Schreckensnacht|Angela - die Teufelin|Im Land des Satans|Gefangene der Echsen|Der Tod des Höllenfürsten|Die magische Jagd|Satans Ungeheuer|Lucifuge kehrt zurück|Der Fluch des Asmodis|Susans Knochenmann|Der Rachedolch|Der Vampir von London|Der Knöcherne Tod|Luzifers Paradies|Leonardos Zauberbuch|Der Fluch des Inka|Herr der blauen Stadt|Merlin erwacht|Todeszone Silbermond|Die Druiden-Falle|Die Burg des Unheils|Das Auge des Jägers|Tod im Schlangensumpf|Kampf um Merlins Burg|Mörder-Medium|Die Mordgeister|Der Gespenster-Galgen|Schrei, wenn der Dämon kommt|Alptraum-Labyrinth|Der Steinzeit-Magier|Wo Canaro wütet|Der Nebel-Vampir|Satanische Bilder|Der böse Plan|Der Monstermacher|Silbermond-Vampir|Die Waldhexe|Schattenjäger|Der Magier von Lyon|Duell der Gespenster|Der Pirat und die Hexe|Die Monster-Insel|Der Drachen-Clan|Asmodis jagt den Schatten|Tod im Alligator-Sumpf|Zurück aus dem Grab|Der Gedanken-Töter|In der Monsterhöhle|Wo die schwarzen Jäger lauern|Grauen der Lüfte|Die Rache der Kobra|Herrin der Ghouls|Die Mörderspinne|Der Laser-Dämon|Im Reich der Kraken-Schlange|Das Monster im Keller|Der Drachenturm|Nacht der Hexen|Odins Raben|Astaroths Amazonen|Entführt ins Nichts|Aufstand der Zwerge|Sparks jagt Zombies|Die Macht des Träumers|Höllenfrost|Der Drachen-Meister|Der Nebel-Henker|Chirons Höllenbraut|Der Fürst der Finsternis|Schwarze Träume|Die finstere Seele|Die Vögel des Bösen|Tal der Skelette|Der Zeit-Zauberer|Der Geisterseher|Satans bester Freund|Der Schrecken hinter der Wand|Die Herrin der Drachen|In der toten Stadt|Der Druide und die Echse|Die Rache des Schlangendämons|Der Leopardenmann|Die grüne Göttin|Das Biest|Gefangen in der Satansburg|Der Kristall der Macht|Der Mordgötze|Der brennende Inka|Die blutrote Nacht|Im Bann der Hexe|Der Tiefsee-Teufel|Botin des Unheils|Metro-Phantome|Der Drache der Zeit|Die Hölle auf Erden|Das Schwert des Träumers|Der Friedhof der Lebenden|Der Blutjäger|Satan mischt die Karten|Laurins Amazonen|Der Ring des Hexers|Die Seelen-Piraten|Stygias Todespendel|Die Furie|Die Voodoo-Hexe|Griff aus dem Nichts|Blutregen|Die Spinnenhöhle|Feuerschädel|Die Wolfshexe|Der Zug aus der Hölle|Todestanz der Nixe|Fenrirs Wacht|Die Schlucht der Echsen|Die Stadt der Toten|Die Fledermenschen|Wenn Götter morden|Die Hexe von Stonehenge|Die Quelle des Lebens|Der Biß der Kobra|Das Schwert des Vampirs|Der Stierdämon|Attacke der Riesenkäfer|Jagd der Skelette|Die Spur der Ratte|Der Plan der Teufelin|Sparks hetzt den Werwolf|Die Drachenfrau|Zamorras Sarg|Der Fluch der Baba Yaga|Der lachende Tod|Die Hexenfalle|Der Schädeltempel|Der mordende Wald|Im Netz der Mörderspinne|Zitadelle des Todes|Der Vampir von Versailles|Schatten des Grauens|Das blaue Einhorn|Invasion der Ghouls|Der Zombie-Macher|Tod dem Vampir !|Die Welt der Ewigen|Planet der Verräter|Saras letzter Kampf|Der Tag der Kobra|Der blaue Tod|Der Dschinn|Land der Amazonen|Die Flammenhexe|Todespoker|Julians Zauberschwert|Der Unsichtbare|Shironas Nebelgeister|Das Haus der Seelenfresser|Der Voodoo-Drache|Der Wechselbalg|Drachenhölle Baton Rouge|Der Fluch der Zigeunerin|Der Sohn des Höllenfürsten|Luzifers Welt|Wen die Satans-Spinne holt|Die Panther-Frau|Der Schlangen-Altar|Satans Amulett|Verdammt für alle Ewigkeit|Feuerdrache|Des Teufels Traum|Merlins Stern|Im Licht der schwarzen Sonne|Gefangene der bösen Träume|Geisterstunde|Schattentempel|Verrat der Götter|Odem des Bösen|Die Schlangengruft|Im Griff des Teufels-Kraken|Zarkahrs Zorn|Satans treue Diener|Hetzjagd der Vampire|Die Zeit der Reptilien|Die Rückkehr des Echsengottes|Die Gruft der schwarzen Wölfe|Jetzt kommt dich der Satan holen|Odins Zauber|Schwingen des Unheils|Drachen-Rache|Tarans Rückkehr|Satans Schergen|Der Gnom mit den zwei Köpfen|Zarkahrs Braut|Tanzplatz des Teufels|Opfert sie dem Schlangen-Dämon !|Sara Moons Rückkehr|Der ewige Feind|Gebieter der Nacht|Welten des Grauens|Die Sturmrösser von Khe-She|Der Fluch der Totengeister|Wo Dämonen sterben...|Der Totenbaum|Drachen-Jäger|Die Horde aus dem Schattenreich|Der Mann, der eine Echse war|In den Fängen des Wolfes|Gladiatoren der Hölle|AQUARIUS Dämon aus der Tiefe|Mörder von den Sternen|Der Satan und der Schatten|Der Blut-Graf kehrt zurück|Die Wächter der Verfluchten|Der blutige Herrscher|Die Sterbenden von Talos|Der Werwolf-Dämon|Geheimprojekt X|Herrscher der Dynastie|Die Alte Macht|Die Burg der Schlange|Jenseits des Lebens|Druiden-Seelen|Krieg der Träume|Nächte des Schreckens|Das steinerne Volk|Der Horror-Engel|Geisterspuk und Zauberei !|Piraten der Hölle|Wo die Leichenfresser hausen|Das Giftmüll-Monster|Die Macht der Schlange|Der Mondschein-Teufel|Nachts jagt die schwarze Katze|Stygias Höllen-Sklaven|Der Clan der Wölfe|Der träumende Dämon|Duell der Vampire|Zeit der Ungeheuer|Doktor Wahnsinn|Das Para-Mädchen|Teris Jagd|Weckt die Toten auf !|Gefangen in den Höllenschlünden|Odyssee des Grauens|Die Tränen der Baba Yaga|Lucifuges Mörder-Horden|Kopfjagd in der Höllen-Welt|Tanz der Kobra|Der Sturmteufel|Attacke der Werwölfe|Minotaurus aus der Hölle|Eine Handvoll Monster|Sparks jagt den Vampir|Zoraks Höllenschwur|Duell der Schamanen|Der achtarmige Tod|Der dunkle Lord|Die Corr und der Träumer|Geliebter Vampir|Merlins Zauberwald|Hexentränen|Grabgesang|Voodoo-Man|Schlangenträume|Die Bestie von Aronyx|Das ewig Böse|Monster auf Malta|Die Haut des Vampirs|Die Stunde des Ghouls|Killer-Vampire|Seelenfeuer|Zeitfeuer|Höllenfeuer|Stirb, wenn du kannst !|Unter dem Vampirmond|Der Tod in Moskau|Der Blutpriester|Der letzte Henker|Blutige Träume|Invasion !|Gefangene der Zeit|Der Gegenschlag|Wächter der Knochengruft|Die Höllen-Lady|Der Vampir von Denver|Die Gruft des Druiden|666 Die Zahl des Tiers');
+addCat(667,'Lord der Apokalypse|Die dunkle Bedrohung|Engel der Vernichtung|Am Ende der Macht|Der vergessene Gott|Schwingen des Todes|Angelique, die Vampirin|Der Wald des Teufels|Der Geist von Château Montagne|Die Höhle des Grauens|Yaga, die Hexe|Flucht aus der Ewigkeit|Der Schrecken von Botany Bay|Der verratene Traum|In Satans Zeichen|Trink das Schlangenblut|Monster aus dem Schlaf|Die dunkle Jagd|Tod aus der Tiefe|Engel der Finsternis|Der Spinnenreiter|Das Hohe Volk|Das schwarze Skelett|Rückkehr zur Zentaurenwelt|Schwester der Nacht|Krieg der Katzenmenschen|Höllen-Amazonen|Eine Falle für Merlin|Hexentod|Horror aus dem Eis|Der Elefanten-Dämon|Karneval des Todes|Schule des Satans|Para-Hölle Spiegelwelt|Duell der Amulette|Das dunkle Ich|Stunden der Angst|Vampir-Zyklopen|Das schwarze Nichts|Herr der Vulkane|Im Schatten des Vampirs|Der Höllenkerker|Märchenfluch|Hetzt den Drachen !|Die Nacht der Wölfe|Satan von Kaschmir|Welt der toten Monster|Attacke der Doppelgänger|Die Söhne des Asmodis|Vyrna, die Grausame|Stygias Opfer|Dorf der Toten|Sargasso-Tod|Teufelsnächte|Attacke der Höllenfürstin|Eiswind der Zeit|Kobold-Attacke|Vampirträume|Das Krakenmonster|Halias Höllenreiter|Jagd nach dem Leben|Lichter der Verdammnis|Die Bestien von Las Vegas|Sscah-Virus|Seelen-Tränen|Monsterklauen|Die Silbermond-Bestie|Jagd auf Bigfoot|Tod in der Blauen Stadt|Mosaik des Todes|Asha Devis Höllenfahrt|Die Nächte der Ratten|Varneys Rache|Das Blutgespenst|Die schwarze Hand von Taarnfeld|Mein Bruder, der Dämon|Die Kinder des Adlers|Im Land der Spinnen|Kampf der Ewigen|Merlins Zauberbrunnen|Fooly, der Jäger|Maori-Zauber|Hort der Wölfe|Todesfaktor Calderone|Kampf um den Höllenthron|Im Griff der Unsichtbaren|TV-Dämonen|Der Zeitsauger|Terror in Beaminster|Tod über der Tunguska|Das Reich der Großen Schlange|Mörder aus der Spiegelwelt|Die Nacht der Höllenfürstin|Chaos in der Koboldwelt|Der Angst-Atmer|Vollstreckerin der Ewigen|Sarkanas Rache|Schrei, wenn dich der Teufel holt|Die Dämonen-Falle|Teuflisches Intrigenspiel|Das Grauen von Milford Sound|Das Ende der Ewigkeit|Das Kollektiv|Kind der Finsternis|In der Falle der Ewigen|Die Rache des Toten|Das Mädchen von Avalon|Vampirblut|Haus der Toten|Die Krieger-Prinzessin|Die dritte Tafelrunde|Die Erhabene|Tod in Merlins Zauberwald|Vorstoß nach Avalon|Unternehmen Höllensturm|Zamorra – Fürst der Finsternis|Arena der Monster|Der Seelenangler|Angriff der Wölfischen|Ort ohne Wiederkehr|Das Mordreptil|Herr der Insekten|Amoklauf der Werschnecke|Kristall aus der Vergangenheit|Blutzwang|Die Jagd nach dem Amulett|Die Bruderschaft des Teufels|Sieben Leben, sieben Tode|Entführt in die Totenstadt|LUZIFER|Tränenjäger|Die Rache der Tulis-Yon|Gefangen in Choquai|Luzifers Höllenfestung|Loge des Feuers|Besuch aus der Hölle|Im Folter-Keller des Vampirs|Das Teufelstor|Der Echsenvampir|Die Hexe von Köln|Universität der Dämonen|Anruf aus dem Jenseits|Dämonenverschwörung|Stirb in einer anderen Welt|Dämonensplitter|Sarkanas Armee|Der Schrecken vom Mekong Delta|Der geheimnisvolle Engel|Die Schlangenschwester|Der Todesbaum|Gefahr aus dem Drachenland|Sarkanas Erbe|Die letzten Sauroiden|Im Netz der Para-Wölfin|Grauen aus dem Meer|Nomaden der Hölle|Attacke der Ewigen|Don Jaime, der Vampir|Feuertraum|Kampf um Armakath|Der Dämon von Songea|Drachenritt|Die Hölle der Unsterblichen|Der Tod des Unsterblichen|Wurzel des Bösen|Das Siebte Siegel|Verfluchte der See|Griff nach Armakath|Geheimnis eines Toten|Die Traumzeit stirbt !|Taran kehrt zurück|Welt ohne Himmel|Das letzte Duell|Siegel der Rache|Der Gläserne Tod|Der Sternensammler|Jagdgebiet Hölle|Meegh-Jagd|In der Gewalt der Shariden|Flucht aus Tilasim|Duell der Mächtigen|Spionin der Hölle|Das letzte Siegel|Weltensterben|Der Kult der Shada-Gor|Der Klang der Hölle|Tanz der Skelette|Sklavendämonen|Geisel der Finsternis|Der Drache aus dem Sumpf|Amoklauf der Werwölfe|Missgeburt|Die Mutantenspinne|Die Blutbank von Venedig|Manege der Hölle|Ssacahs Rückkehr|Auf den Schwingen des Todes|Friedhof der Vampire|Aus Tinte geboren|Die Herrin der Raben|Die Pesthexe von Wien|Diener des Bösen|Der Affengott|Die rote Hexe|Zwischen den Wassern|Die Urbanen|Mond der Magie|Gedankentöter|Die Rückkehr des Jägers|Der Dämon von Nigeria|Raubvampire|Die Schwertlady|Henker-Dämmerung|Der Vampir von Cluanie|Zentrum der Angst|Reise in die Hölle|Labyrinth der Kugelhöhlen|Sklaven der Hölle|Die Kralle des Jaguars|Todesjagd|Blutiger Nebel|Angriff auf die Vampirstadt|Eishauch des Todes|Stygias Plan|Fu Longs Rückkehr|Jagd durch die Zeit|Der Atem der Bösen|Seelenbrand|Der siebte Kreis der Hölle|Das Licht der Wurzeln|Monster-Maar|Praxis des Teufels|Schwanengesang|Der Magier|Kampf um die Schwefelklüfte|Das Erbe der Hölle|Der Schattenkelch|Der Krieger der weißen Stadt|Die Anstalt|Das Vermächtnis der Hexe|Imperium der Zeit|Höllenbrut|Drachentod|Der Totflüsterer|Nachtgestalten|Das Weltennetz|Das Erbe der schwarzen Flammen|Stygias Angriff|Die Rückkehr des Schrecklichen|Zamorras größter Schock|Laertes´Grab|Auf der Schwelle der Zeit|Bücher des Grauens|Welt der Stille|Die Trennung|Kampf um den Machtkristall|Ice Road Shockers|Herr der Nebelberge|Geburt eines Dämons|Preis der Macht|Nacht über GALAHAD|Das Hexendiadem|Krieg der Vampire|Angriff der DYNASTIE|Shinigami|Das 14.Siegel|Der erste Erbfolger|Der Schlüssel zur Quelle|Tochter der Dunkelheit|Schattentheater|Die Rückkehr des Amuletts|Rabenherz|Das Gesetz der Dynastie|Gipfel der Macht|Das unheile London|Die Prophezeiung des Uriel|Herren aus der Tiefe|Brücke zur Anderswelt|Zielort Kristallwelt|Priester der Kälte|Geballte Wut|Der Hort der Sha´ktanar|Die geronnene Zeit|Visionen des Untergangs|Untergang|Nacht über New Amsterdam|Der Fluch von Eden|Das dunkle Paradies|Blutiger Dschungel|Die Todeszone|Der schwarze See|Die Kinder des El Rojo|Asmodis´Hölle|In den Nebeln|Nähre deine Wut !|Allianz gegen den Wahnsinn|Wächter der Blauen Stadt|Blutfehde|Die zweite Unendlichkeit|Der Weg des Jägers|Spur zur Angst|Die Greise von Eden|Die magischen Welten des Duncan W.|In Asmodis´Schuld|Die zerrissene Stadt|Finsteres Erbe|Das verfluchte Volk|What happens in Vegas...|Burning Man|Flügel des Todes|Gefahr für die Blaue Stadt|In den Ruinen von London|Die Schlacht um London|Der Fluch des dunklen Apfels|Tränenjäger|Die Kinder der Zeitsäufer|Schwingen des Verderbens|Tränenwelt am Abgrund|Libertys Tränen|Zeichen der Angst|Asmodis´Retter|Das Labyrinth von Eden|In den Seelen eisig Wasser|Die Rebellin von Avalon|Das Erbe der Druiden|Kriegerin der Sphäre|Flucht ins Nichts|Das Herz von Eden|Schatten und Feuer|Die Totengöttin|Das dunkle Juwel|Babels Fall|Chaos in El Paso|LUZIFERS Plan');
+var ARCS=[],ARCOF={},af=0;
+'37-39 113-114 124-126 138-139 147-149 153-154 167-169 175-176 186-191 200-202 228-229 233-234 236-237 238-240 250-254 257,259,266 260-261 271-272 282-283 288-289 300-305 309-310 320-321 329-330 331-332 335-336 345-346 347-348 358-360 365-366 369-370 375-376 384-385 397-399 400-405 415-417 425-426 440-441 475-477 487-488 495-496 500-503 511-512 515-518 525-526 535-536 540-541 545-547 549-551 554-556 562-563 566-567 579-580 589-590 592-593 596-597 600-602 607-608 622-623 625-626 634-635 639-640 650-652 659-661 666-670 679-680 694-695 700-703 732-733 750-751 756-757 767-769 777-783 793-794 798-799 811-812 829-830 845-846 849-850 866-867 872-873 939-941 948-949 950-951 953-954 955-956 957-958 969-970 974-975 978-979 1000-1001 1002-1004 1005-1007 1029,1031 1036-1037 1047-1048 1052-1053 1059-1060 1079-1080 1081-1082 1090-1091 1093-1094 1099,1102 1103-1104 1105-1106 1113-1115 1121-1122 1173-1174 1218-1221 1236-1237 1243-1244 1259-1260 1300-1302 1316-1318 1320-1321 1329-1330 1332-1333 1336-1337 1353-1354 1368-1369'.split(' ').forEach(function(t){var a=[];if(t.indexOf('-')>0){var p=t.split('-');for(var n=+p[0];n<=+p[1];n++)a.push(n)}else a=t.split(',').map(Number);ARCS.push(a)});
+ARCS.forEach(function(a,i){a.forEach(function(n,j){ARCOF[n]=[i,j]})});
+function rng(a){return a[a.length-1]-a[0]===a.length-1?a[0]+'–'+a[a.length-1]:a.join(', ')}
+function arcInfo(n){var x=ARCOF[n];if(x){var a=ARCS[x[0]];return ' · Teil '+(x[1]+1)+' von '+a.length+' ('+rng(a)+')'}return n<=1372?' · Einzelheft':''}
+function r5(){var full=0,gap=0;
+ ARCS.forEach(function(a){var c=a.filter(function(n){return D.own[n]}).length;if(c===a.length)full++;else if(c>0)gap++});
+ $('p5').innerHTML='<p class="msg">'+ARCS.length+' Mehrteiler · '+full+' komplett · '+gap+' mit Lücken. Alle anderen Hefte bis 1372 sind Einzelhefte.</p><div class="seg" role="group"><button data-f="0">Alle</button><button data-f="1">Komplett</button><button data-f="2">Mit Lücken</button></div><div id="al"></div><p class="msg">Grundlage sind die Teil-Angaben der Titelliste. Große Zyklen über viele Hefte sind noch nicht erfasst.</p>';
+ document.querySelectorAll('#p5 .seg button').forEach(function(b){b.className='btn'+(+b.dataset.f===af?' on':'');b.onclick=function(){af=+b.dataset.f;r5()}});
+ var el=$('al'),k=0;
+ ARCS.forEach(function(a){var c=a.filter(function(n){return D.own[n]}).length;
+  if(af===1&&c!==a.length)return;if(af===2&&!(c>0&&c<a.length))return;k++;
+  var d=document.createElement('details'),s=document.createElement('summary'),l=document.createElement('span');
+  s.appendChild(document.createTextNode((CAT[a[0]]||('Heft '+a[0]))+' · '+rng(a)));
+  l.textContent=c+' / '+a.length+(c===a.length?' ✓':'');s.appendChild(l);d.appendChild(s);
+  a.forEach(function(n){d.appendChild(mk(n))});el.appendChild(d)});
+ if(!k){var p=document.createElement('div');p.className='empty';p.textContent='Nichts gefunden.';el.appendChild(p)}}
+var cv=0;
+$('vk').onclick=function(){var i=D.info[cv]||{},z=i.z&&i.z.indexOf('Keine gesicherten')!==0?i.z:'';
+ $('kh').textContent=i.t||'Titel offen';$('kn').textContent='Heft Nr. '+cv;$('kz').value=z;
+ $('kl').href='https://www.google.com/search?q='+encodeURIComponent('Professor Zamorra '+cv+' '+(i.t||'')+' Klappentext');
+ $('kw').classList.add('on')};
+$('vr').onclick=function(){show(cv)};
+$('kc').onclick=function(){$('kw').classList.remove('on')};
+$('kv').onclick=function(){var i=D.info[cv]||(D.info[cv]={});i.z=$('kz').value.trim();save();$('kw').classList.remove('on')};
+var curTab=1;
+function tab(n){curTab=n;[1,2,3,4,5].forEach(function(i){$("p"+i).hidden=i!==n;$("t"+i).setAttribute("aria-selected",i===n)});
+ if(n===1)r1();if(n===2)r2();if(n===3)r3();if(n===4)r4();if(n===5)r5()}
+[1,2,3,4,5].forEach(function(i){$("t"+i).onclick=function(){tab(i)}});
+load();D.neu=D.neu||[];D.info=D.info||{};head();tab(1);
+</script>
+</body>
+</html>
